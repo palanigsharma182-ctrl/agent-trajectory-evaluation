@@ -20,6 +20,8 @@ python3 -m venv .venv
 
 ## 对照 Document Intelligence 的问答轨迹
 
+[QASPER 验证集 50 题基线报告](reports/qasper-dev50-luna-high.md) 记录了 GPT-6 Luna high 的问答结果、token 用量和证据轨迹。
+
 用 Document Intelligence 的 `trace-export` 分别导出两次同题运行。准备一个本地评测文件，包含
 `question`（原始题面）、`gold_chunk_ids`（对齐到 IR 的完整 Chunk ID 列表），可选
 `case_id`、`document_id`（校验文档一致性）和 `runs`（以 `trace_id` 为键的外部实验计量，支持
