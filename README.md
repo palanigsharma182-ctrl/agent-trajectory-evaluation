@@ -18,6 +18,23 @@ python3 -m venv .venv
 
 命令要求全新的输出目录。运行结束后用浏览器打开 `runs/mock-demo/report.html`，切换原始、对照和屏蔽分支。独立 HTML 内包含依赖图、按步事件和原文段落索引。
 
+## 对照 Document Intelligence 的问答轨迹
+
+用 Document Intelligence 的 `trace-export` 分别导出两次同题运行。准备一个本地评测文件，包含
+`question`（原始题面）、`gold_chunk_ids`（对齐到 IR 的完整 Chunk ID 列表），可选
+`case_id`、`document_id`（校验文档一致性）和 `runs`（以 `trace_id` 为键的外部实验计量，支持
+`requests`、`input_tokens`、`output_tokens`、`unknown_usage`）。
+
+```bash
+.venv/bin/python -m research_agent.trace_analysis \
+  --control /path/to/control --candidate /path/to/candidate \
+  --reference /path/to/reference.json --out runs/trace-comparison
+```
+
+结果包含可阅读的 `comparison.md` 和可供流水线消费的 `comparison.json`。JSON 保留支持每项诊断的事件 ID 和原始来源。
+正文送达按批次中长度大于零的可见区间计算。缺少记录的阶段返回未知；召回候选排名可能只保留了部分。
+「仍缺证据且有轮次、无动作」是根据轨迹生成的诊断信号。引用命中和分组状态分别保留，答案正确性由独立评测判断。
+
 ## GPT-6.2-sol 子 Agent 运行
 
 ```bash
